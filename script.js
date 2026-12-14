@@ -1141,7 +1141,8 @@ document.addEventListener("DOMContentLoaded", () => {
      CARD CLICK HANDLER
   ========================================================= */
 
-
+document.addEventListener("click", (event) => {
+   
     const element =
       event.target.closest(
         "[data-calculator], [data-calc], .calculator-card, .calc-card"
@@ -1645,6 +1646,7 @@ document.addEventListener("DOMContentLoaded", () => {
       subtree: true
     }
   );
+  });
 
 /* =========================================================
    BOTTOM NAVIGATION
