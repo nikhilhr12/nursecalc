@@ -2069,6 +2069,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if (calculatorPage) calculatorPage.remove();
         if (simplePage) simplePage.remove();
 
+const calculatorSection = document.getElementById("calculatorsPage");
+const homeContent = document.querySelector(".main-content");
+
+if (calculatorSection) calculatorSection.style.display = "none";
+if (homeContent) homeContent.style.display = "";
+
         setActiveNav("home");
 
         window.scrollTo({
