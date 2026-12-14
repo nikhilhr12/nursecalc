@@ -1323,9 +1323,15 @@ document.addEventListener("DOMContentLoaded", () => {
           👨 Boy — Blue
         </button>
 
-        <button class="nc-gender-choice" data-gender="girl">
-          👩 Girl — Pink
-        </button>
+       
+<button class="nc-gender-choice" data-gender="girl">
+  👩 Girl — Pink
+</button>
+
+<button class="nc-gender-choice" data-gender="cartoon">
+  🧸 Cartoon — Colorful
+</button>
+
       </div>
     </div>
   `;
@@ -1350,8 +1356,13 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.classList.add("nc-boy");
   }
 
-  if (savedGender === "girl") {
-    document.body.classList.add("nc-girl");
+if (savedGender === "girl") {
+  document.body.classList.add("nc-girl");
+}
+
+if (savedGender === "cartoon") {
+  document.body.classList.add("nc-cartoon");
+}
   }
 
 
@@ -1411,10 +1422,13 @@ document.addEventListener("DOMContentLoaded", () => {
         const gender =
           button.dataset.gender;
 
-        document.body.classList.remove(
-          "nc-boy",
-          "nc-girl"
-        );
+        
+document.body.classList.remove(
+  "nc-boy",
+  "nc-girl",
+  "nc-cartoon"
+);
+
 
         document.body.classList.add(
           `nc-${gender}`
