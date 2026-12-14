@@ -2571,3 +2571,106 @@ body.nc-dark #nurseCalcModal .nc-modal-body h3 {
 body.nc-dark #nurseCalcModal .nc-modal-body hr {
     border-top-color: #3b4946 !important;
 }
+
+/* =========================================
+   MEDSAFECALC - FULL APP THEMES
+========================================= */
+
+/* BOY THEME - BLUE */
+body.nc-boy:not(.nc-dark) {
+  --bg: #eef6ff;
+  --card: #ffffff;
+  --text: #173451;
+  --muted: #66809b;
+  --primary: #2878d0;
+  --primary-dark: #155da9;
+  --primary-light: #dceeff;
+  --border: #cfe2f7;
+  --shadow: 0 8px 24px rgba(35, 105, 180, 0.12);
+
+  --nc-primary: #2878d0;
+  --nc-primary-dark: #155da9;
+  --nc-soft: #e3f1ff;
+  --nc-bg: #eef6ff;
+}
+
+body.nc-dark.nc-boy {
+  --primary: #60aaff;
+  --primary-dark: #3688dc;
+  --primary-light: #203c59;
+}
+
+/* GIRL THEME - PINK */
+body.nc-girl:not(.nc-dark) {
+  --bg: #fff1f7;
+  --card: #ffffff;
+  --text: #51263c;
+  --muted: #95677d;
+  --primary: #e54888;
+  --primary-dark: #c72c6c;
+  --primary-light: #ffe0ed;
+  --border: #f5cadd;
+  --shadow: 0 8px 24px rgba(220, 65, 130, 0.12);
+
+  --nc-primary: #e54888;
+  --nc-primary-dark: #c72c6c;
+  --nc-soft: #fff0f6;
+  --nc-bg: #fff8fb;
+}
+
+body.nc-dark.nc-girl {
+  --primary: #ff83b5;
+  --primary-dark: #e85b98;
+  --primary-light: #49283b;
+}
+
+/* CARTOON THEME - COLORFUL */
+body.nc-cartoon:not(.nc-dark) {
+  --bg: #fff9e9;
+  --card: #ffffff;
+  --text: #3e345d;
+  --muted: #81758f;
+  --primary: #7955d9;
+  --primary-dark: #5d3bb7;
+  --primary-light: #eee7ff;
+  --border: #e6dafa;
+  --shadow: 0 8px 24px rgba(110, 75, 180, 0.13);
+
+  --nc-primary: #7955d9;
+  --nc-primary-dark: #5d3bb7;
+  --nc-soft: #fff0c9;
+  --nc-bg: #fff9e9;
+}
+
+body.nc-dark.nc-cartoon {
+  --primary: #b39aff;
+  --primary-dark: #8e70e9;
+  --primary-light: #33294d;
+}
+
+/* THEME ACCENTS */
+body.nc-cartoon:not(.nc-dark) .welcome-card {
+  background: linear-gradient(135deg, #ffcf70, #ff91b5, #9c83f5) !important;
+}
+
+body.nc-boy:not(.nc-dark) .welcome-card {
+  background: linear-gradient(135deg, #2878d0, #65b5ed) !important;
+}
+
+body.nc-girl:not(.nc-dark) .welcome-card {
+  background: linear-gradient(135deg, #e54888, #ff9bc4) !important;
+}
+
+/* MENU THEME */
+body.nc-boy .main-menu {
+  border: 1px solid var(--border);
+}
+
+body.nc-girl .main-menu {
+  border: 1px solid var(--border);
+}
+
+body.nc-cartoon .main-menu {
+  border: 2px solid var(--primary-light);
+  border-radius: 20px;
+}
