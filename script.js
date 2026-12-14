@@ -317,56 +317,104 @@ document.addEventListener("DOMContentLoaded", () => {
      3. IV FLOW RATE
   ========================================================= */
 
-  function ivFlowRateCalculator() {
+  
+function ivFlowRateCalculator() {
 
-    const html = `
+  const html = `
+    <label class="nc-label">Calculation Method</label>
+    <select id="ivCalculationMode">
+      <option value="volumeTime">Total Volume + Time</option>
+      <option value="directRate">Prescribed Rate (mL/hr)</option>
+    </select>
 
-      ${field(
-        "Total Volume",
-        "volume",
-        "mL",
-        "",
-        "Total IV fluid volume."
-      )}
+    <div id="ivVolumeTimeFields">
+      ${field("Total Volume", "ivTotalVolume", "mL")}
+      ${field("Infusion Time", "ivTotalHours", "hours")}
+    </div>
 
-      ${field(
-        "Time",
-        "time",
-        "hours",
-        "",
-        "Total infusion time."
-      )}
+    <div id="ivDirectRateFields" style="display:none;">
+      ${field("Ordered Flow Rate", "ivOrderedRate", "mL/hr")}
+    </div>
 
-      <p class="nc-example">
-        Formula: Volume ÷ Time
-      </p>
-    `;
+    <label class="nc-label">IV Set Drop Factor</label>
+    <select id="ivDropFactor">
+      <option value="" selected disabled>Select Drop Factor</option>
+      <option value="10">10 gtt/mL</option>
+      <option value="15">15 gtt/mL</option>
+      <option value="20">20 gtt/mL</option>
+    </select>
 
-    openCalculator("IV Flow Rate", html, (modal) => {
+    <p class="nc-example">
+      Drops/min = (mL/hr × Drop Factor) ÷ 60
+    </p>
+  `;
 
-      const volume = num(modal.querySelector("#volume").value);
-      const hours = num(modal.querySelector("#time").value);
+  openCalculator("IV Flow Rate", html, (modal) => {
 
-      if (!volume || !hours) {
-        showMessage("Missing Information", "Enter volume and time.");
+    const mode = modal.querySelector("#ivCalculationMode").value;
+    const factor = num(modal.querySelector("#ivDropFactor").value);
+
+    let mlHr;
+
+    if (mode === "volumeTime") {
+
+      const volume = num(modal.querySelector("#ivTotalVolume").value);
+      const hours = num(modal.querySelector("#ivTotalHours").value);
+
+      if (volume <= 0 || hours <= 0) {
+        showMessage("Missing Information", "Enter valid volume and time.");
         return;
       }
 
-      const mlHr = volume / hours;
+      mlHr = volume / hours;
 
-      return `
-        <strong>Result</strong>
+    } else {
 
-        <div class="nc-big-result">
-          ${format(mlHr)} mL/hr
-        </div>
+      mlHr = num(modal.querySelector("#ivOrderedRate").value);
 
-        <small>
-          Formula: Volume ÷ Time
-        </small>
-      `;
+      if (mlHr <= 0) {
+        showMessage("Missing Information", "Enter a valid prescribed rate.");
+        return;
+      }
+    }
+
+    if (factor <= 0) {
+      showMessage("Missing Information", "Select IV set drop factor.");
+      return;
+    }
+
+    const exactDrops = (mlHr * factor) / 60;
+    const finalDrops = Math.round(exactDrops);
+
+    return `
+      <strong>IV Flow Rate Result</strong>
+
+      <p>Flow Rate: ${format(mlHr)} mL/hr</p>
+      <p>Drop Factor: ${factor} gtt/mL</p>
+      <p>Exact Drop Rate: ${format(exactDrops)} gtt/min</p>
+
+      <div class="nc-big-result">
+        ${finalDrops} drops/min
+      </div>
+
+      <small>
+        Formula: (${format(mlHr)} × ${factor}) ÷ 60
+      </small>
+    `;
+  });
+
+  const modeSelect = document.getElementById("ivCalculationMode");
+  const volumeFields = document.getElementById("ivVolumeTimeFields");
+  const rateFields = document.getElementById("ivDirectRateFields");
+
+  if (modeSelect && volumeFields && rateFields) {
+    modeSelect.addEventListener("change", () => {
+      const direct = modeSelect.value === "directRate";
+      volumeFields.style.display = direct ? "none" : "block";
+      rateFields.style.display = direct ? "block" : "none";
     });
   }
+}
 
   /* =========================================================
      4. DRIP RATE
