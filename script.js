@@ -1305,39 +1305,7 @@ document.addEventListener("DOMContentLoaded", () => {
      1. TOP THEME + GENDER CONTROLS
   --------------------------------------------------------- */
 
-  const topControls = document.createElement("div");
-  topControls.className = "nc-top-controls";
-
-  topControls.innerHTML = `
-    <button class="nc-theme-btn" id="ncThemeBtn">
-      ☀️ Light
-    </button>
-
-    <div style="position:relative;">
-      <button class="nc-gender-btn" id="ncGenderBtn">
-        🎨 Theme
-      </button>
-
-      <div class="nc-gender-menu" id="ncGenderMenu">
-        <button class="nc-gender-choice" data-gender="boy">
-          👨 Boy — Blue
-        </button>
-
-       
-<button class="nc-gender-choice" data-gender="girl">
-  👩 Girl — Pink
-</button>
-
-<button class="nc-gender-choice" data-gender="cartoon">
-  🧸 Cartoon — Colorful
-</button>
-
-      </div>
-    </div>
-  `;
-
-  document.body.appendChild(topControls);
-
+  
 
   /* ---------------------------------------------------------
      2. LOAD SAVED THEME
@@ -1363,7 +1331,7 @@ if (savedGender === "girl") {
 if (savedGender === "cartoon") {
   document.body.classList.add("nc-cartoon");
 }
-  }
+  
 
 
   /* ---------------------------------------------------------
