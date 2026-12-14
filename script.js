@@ -1334,83 +1334,47 @@ if (savedGender === "cartoon") {
   
 
 
-  /* ---------------------------------------------------------
-     3. LIGHT / DARK BUTTON
-  --------------------------------------------------------- */
-
-  const themeBtn =
-    document.getElementById("ncThemeBtn");
-
-  function updateThemeButton() {
-
-    const dark =
-      document.body.classList.contains("nc-dark");
-
-    themeBtn.textContent =
-      dark ? "☀️ Light" : "🌙 Dark";
-  }
-
-  updateThemeButton();
-
-  themeBtn.addEventListener("click", () => {
-
-    document.body.classList.toggle("nc-dark");
-
-    const dark =
-      document.body.classList.contains("nc-dark");
-
-    localStorage.setItem(
-      "nurseCalcTheme",
-      dark ? "dark" : "light"
-    );
-
-    updateThemeButton();
-  });
-
+  
 
   /* ---------------------------------------------------------
-     4. BOY / GIRL THEME
+     4. BOY / GIRL / CARTOON THEME
   --------------------------------------------------------- */
 
-  const genderBtn =
-    document.getElementById("ncGenderBtn");
+  const genderBtn = document.getElementById("menuThemeBtn");
+  const genderMenu = document.getElementById("ncGenderMenu");
 
-  const genderMenu =
-    document.getElementById("ncGenderMenu");
+  if (genderBtn && genderMenu) {
 
-  genderBtn.addEventListener("click", () => {
-    genderMenu.classList.toggle("show");
-  });
+    genderBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      genderMenu.classList.toggle("show");
+    });
 
-  document.querySelectorAll(".nc-gender-choice")
-    .forEach(button => {
+    document.querySelectorAll(".nc-gender-choice")
+      .forEach(button => {
 
-      button.addEventListener("click", () => {
+        button.addEventListener("click", () => {
 
-        const gender =
-          button.dataset.gender;
+          const gender = button.dataset.gender;
 
-        
-document.body.classList.remove(
-  "nc-boy",
-  "nc-girl",
-  "nc-cartoon"
-);
+          document.body.classList.remove(
+            "nc-boy",
+            "nc-girl",
+            "nc-cartoon"
+          );
 
+          document.body.classList.add(`nc-${gender}`);
 
-        document.body.classList.add(
-          `nc-${gender}`
-        );
+          localStorage.setItem("nurseCalcGender", gender);
 
-        localStorage.setItem(
-          "nurseCalcGender",
-          gender
-        );
+          genderMenu.classList.remove("show");
 
-        genderMenu.classList.remove("show");
+        });
+
       });
 
-    });
+  }
 
 
   /* ---------------------------------------------------------
