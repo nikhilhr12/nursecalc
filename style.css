@@ -2674,3 +2674,27 @@ body.nc-cartoon .main-menu {
   border: 2px solid var(--primary-light);
   border-radius: 20px;
 }
+
+
+/* FIX: DARK MODE PROFILE CLOSE + THEME DROPDOWN */
+
+body.nc-dark #closeProfileBtn {
+    background: #26332f !important;
+    color: #ffffff !important;
+    border: 1px solid #465650 !important;
+}
+
+body.nc-dark .nc-gender-menu {
+    background: #1c2422 !important;
+    border: 1px solid #3a4743 !important;
+    box-shadow: 0 12px 35px rgba(0,0,0,.6) !important;
+}
+
+body.nc-dark .nc-gender-menu .nc-gender-choice {
+    background: transparent !important;
+    color: #ffffff !important;
+}
+
+body.nc-dark .nc-gender-menu .nc-gender-choice:hover {
+    background: #2b3532 !important;
+}
