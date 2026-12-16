@@ -1124,6 +1124,83 @@ function ivFlowRateCalculator() {
     );
   }
 
+   // ==========================================
+// PREGNANCY & OBSTETRIC CALCULATORS
+// ==========================================
+
+function eddCalculator() {
+  const html = `
+    <div class="input-group">
+      <label for="eddLmp">First Day of Last Menstrual Period (LMP)</label>
+      <input type="date" id="eddLmp">
+    </div>
+    <p>Estimated using the standard 280-day method (28-day cycle).</p>
+  `;
+
+  openCalculator("EDD Calculator", html, () => {
+    const lmp = document.getElementById("eddLmp").value;
+
+    if (!lmp) return "Please select the LMP date.";
+
+    const [year, month, day] = lmp.split("-").map(Number);
+    const date = new Date(Date.UTC(year, month - 1, day));
+    date.setUTCDate(date.getUTCDate() + 280);
+
+    const edd = date.toISOString().slice(0, 10);
+
+    return `
+      <h3>Estimated Date of Delivery</h3>
+      <h2>${edd}</h2>
+      <p>EDD is an estimate. Confirm pregnancy dating clinically.</p>
+    `;
+  });
+}
+
+function pogCalculator() {
+  const today = new Date();
+  const localToday = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0")
+  ].join("-");
+
+  const html = `
+    <div class="input-group">
+      <label for="pogLmp">First Day of Last Menstrual Period (LMP)</label>
+      <input type="date" id="pogLmp">
+    </div>
+    <div class="input-group">
+      <label for="pogDate">Calculate Gestational Age As Of</label>
+      <input type="date" id="pogDate" value="${localToday}">
+    </div>
+  `;
+
+  openCalculator("POG Calculator", html, () => {
+    const lmp = document.getElementById("pogLmp").value;
+    const asOf = document.getElementById("pogDate").value;
+
+    if (!lmp || !asOf) return "Please select both dates.";
+
+    const toUTC = (value) => {
+      const [y, m, d] = value.split("-").map(Number);
+      return Date.UTC(y, m - 1, d);
+    };
+
+    const days = Math.floor((toUTC(asOf) - toUTC(lmp)) / 86400000);
+
+    if (days < 0) return "Calculation date cannot be before LMP.";
+
+    const weeks = Math.floor(days / 7);
+    const remainingDays = days % 7;
+
+    return `
+      <h3>Period of Gestation</h3>
+      <h2>${weeks} Weeks ${remainingDays} Days</h2>
+      <p>Total Gestational Age: ${days} days</p>
+    `;
+  });
+}
+   
   /* =========================================================
      CALCULATOR ROUTER
   ========================================================= */
@@ -1165,6 +1242,8 @@ function ivFlowRateCalculator() {
 
     bsa:
       bsaCalculator,
+     edd: eddCalculator,
+pog: pogCalculator,
 
     dilution:
       dilutionCalculator,
@@ -1715,7 +1794,10 @@ document.addEventListener("DOMContentLoaded", () => {
           <h3>⚠️ High-Alert Calculators</h3>
           <div class="nc-page-calcs" id="ncAlertCalcs"></div>
         </div>
-
+<div class="nc-calculator-group">
+  <h3>🤰 Pregnancy & Obstetric</h3>
+  <div class="nc-page-calcs" id="ncPregnancyCalcs"></div>
+</div>
         <div class="nc-calculator-group">
           <h3>🧮 Other Clinical Math</h3>
           <div class="nc-page-calcs" id="ncMathCalcs"></div>
@@ -1787,12 +1869,20 @@ document.addEventListener("DOMContentLoaded", () => {
           .appendChild(clone);
 
       } else if (
-        key === "references"
-      ) {
-        document
-          .getElementById("ncReferenceCalcs")
-          .appendChild(clone);
-      }
+  key === "edd" ||
+  key === "pog"
+) {
+  document
+    .getElementById("ncPregnancyCalcs")
+    .appendChild(clone);
+
+} else if (
+  key === "references"
+) {
+  document
+    .getElementById("ncReferenceCalcs")
+    .appendChild(clone);
+}
 
     });
 
