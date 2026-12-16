@@ -1385,7 +1385,7 @@ if (welcomeMascot) {
     cartoon: "./cartoon-buddy.png"
   };
 
-  welcomeMascot.src = mascotImages[gender];
+ welcomeMascot.src = mascotImages[gender] || mascotImages.boy;
 }
 
           localStorage.setItem("nurseCalcGender", gender);
