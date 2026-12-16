@@ -1399,37 +1399,6 @@ if (welcomeMascot) {
   }
 
 
-  /* ---------------------------------------------------------
-     5. CHANGE CALCULATE WITH CONFIDENCE ICON
-  --------------------------------------------------------- */
-
-  const welcomeIcon =
-    document.querySelector(
-      ".welcome-icon"
-    );
-
-  if (welcomeIcon) {
-
-  welcomeIcon.classList.remove("nc-stethoscope");
-
-  const isGirl =
-    document.body.classList.contains("nc-girl");
-
-  if (isGirl) {
-    welcomeIcon.innerHTML = `
-      <span class="welcome-deco heart">♥️</span>
-      <span class="welcome-deco stethoscope">🩺</span>
-      <span class="welcome-deco mask">😷</span>
-    `;
-  } else {
-    welcomeIcon.innerHTML = `
-      <span class="welcome-deco plus">➕</span>
-      <span class="welcome-deco stethoscope">🩺</span>
-      <span class="welcome-deco mask">😷</span>
-    `;
-  }
-
-}
 
 
   /* ---------------------------------------------------------
