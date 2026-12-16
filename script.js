@@ -1331,7 +1331,17 @@ if (savedGender === "girl") {
 if (savedGender === "cartoon") {
   document.body.classList.add("nc-cartoon");
 }
-  
+ const welcomeMascot = document.getElementById("welcomeMascot");
+
+if (welcomeMascot) {
+  const mascotImages = {
+    boy: "./boy-nurse.png",
+    girl: "./girl-nurse.png",
+    cartoon: "./cartoon-buddy.png"
+  };
+
+  welcomeMascot.src = mascotImages[savedGender] || mascotImages.boy;
+} 
 
 
   
@@ -1365,6 +1375,18 @@ if (savedGender === "cartoon") {
           );
 
           document.body.classList.add(`nc-${gender}`);
+
+           const welcomeMascot = document.getElementById("welcomeMascot");
+
+if (welcomeMascot) {
+  const mascotImages = {
+    boy: "./boy-nurse.png",
+    girl: "./girl-nurse.png",
+    cartoon: "./cartoon-buddy.png"
+  };
+
+  welcomeMascot.src = mascotImages[gender];
+}
 
           localStorage.setItem("nurseCalcGender", gender);
 
