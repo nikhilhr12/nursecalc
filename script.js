@@ -1155,7 +1155,10 @@ function eddCalculator() {
     `;
   });
 }
-
+// Singular and plural word helper
+function pluralize(value, singular) {
+  return `${value} ${singular}${value === 1 ? "" : "s"}`;
+}
 function pogCalculator() {
   const today = new Date();
   const localToday = [
@@ -1195,8 +1198,8 @@ function pogCalculator() {
 
     return `
       <h3>Period of Gestation</h3>
-      <h2>${weeks} Weeks ${remainingDays} Days</h2>
-      <p>Total Gestational Age: ${days} days</p>
+      <h2>${pluralize(weeks, "Week")} ${pluralize(remainingDays, "Day")}</h2>
+      <p>Total Gestational Age: ${pluralize(days, "day")}</p>
     `;
   });
 }
